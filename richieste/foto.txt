@@ -1,2 +1,3 @@
 es125.jpg https://www.senasistemi.it/shop/142-large_default/es125-economizzatore-d-energia-per-stanze.jpg
-
+sw12.png https://lnx.senasoft.it/assets/img/gallery/rilevazione-controllo/sw12-controllo-accessi.png
+cloud-app.jpg https://www.senasistemi.it/shop/551-large_default/rilevazione-presenze-lavoro-agile-e-smart-working.jpg
