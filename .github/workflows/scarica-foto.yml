@@ -1,0 +1,29 @@
+name: Scarica foto prodotto
+on:
+  push:
+    paths:
+      - 'richieste/foto.txt'
+permissions:
+  contents: write
+jobs:
+  scarica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scarica le foto elencate (formato: nome URL, una per riga)
+        run: |
+          mkdir -p foto
+          while read -r nome url; do
+            [ -z "$nome" ] && continue
+            case "$url" in
+              https://www.senasistemi.it/*|https://lnx.senasoft.it/*|https://www.senasoft.it/*|https://new.operpost.info/*|https://www.operpost.info/*) ;;
+              *) echo "URL non consentito: $url"; continue ;;
+            esac
+            [ -f "foto/$nome" ] || curl -fsSL --max-time 30 -o "foto/$nome" "$url" || echo "Errore su $url"
+          done < richieste/foto.txt
+      - name: Salva nel repository
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add foto
+          git diff --cached --quiet || (git commit -m "Foto prodotto scaricate" && git push)
