@@ -4,3 +4,4 @@ cloud-app.jpg https://www.senasistemi.it/shop/551-large_default/rilevazione-pres
 s300.jpg https://www.senasistemi.it/shop/531-large_default/rilevatore-presenze-biometrico-e-rfid.jpg
 edicole-box.png https://lnx.senasoft.it/assets/img/box/software-edicole.png
 s380.jpg https://www.senasistemi.it/shop/524-large_default/s380-rilevatore-presenze-e-controllo-accessi-wifi-biometrico-e-rfid-con-webserver-integrato.jpg
+s100.jpg https://www.senasistemi.it/shop/563-large_default/s100-tornello-professionale-a-tripode-semiautomatico.jpg
