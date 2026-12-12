@@ -31,9 +31,13 @@ REGISTER='''<g filter="url(#sh)"><rect x="250" y="250" width="500" height="240" 
 <g fill="#fff">'''+''.join(f'<rect x="{290+c*84}" y="{340+r*52}" width="70" height="40" rx="10"/>' for r in range(2) for c in range(5))+'''</g><rect x="610" y="392" width="124" height="40" rx="10" fill="#2a9d8f"/><path d="M200 520 H800 L770 548 H230Z" fill="#8fb6ad"/></g>'''
 RECEIPT='''<g filter="url(#sh)" transform="translate(790 300) rotate(6)"><path d="M0 0 H210 V330 L182 312 L154 330 L126 312 L98 330 L70 312 L42 330 L14 312 L0 330Z" fill="#fff"/><g fill="#c3d3e6"><rect x="24" y="30" width="120" height="12" rx="6"/><rect x="24" y="64" width="160" height="10" rx="5"/><rect x="24" y="90" width="140" height="10" rx="5"/><rect x="24" y="116" width="150" height="10" rx="5"/></g><rect x="24" y="170" width="162" height="2" fill="#c3d3e6"/><text x="24" y="226" font-family="DejaVu Sans" font-size="22" font-weight="800" fill="#0b3d3e">TOT.</text><text x="186" y="226" text-anchor="end" font-family="DejaVu Sans" font-size="24" font-weight="800" fill="#0b3d3e">12,50</text></g>'''
 STAMP='''<g filter="url(#sh)" transform="translate(40 470) rotate(-7)"><rect x="0" y="0" width="230" height="150" rx="14" fill="#fff"/><rect x="18" y="18" width="194" height="114" rx="8" fill="none" stroke="#2a9d8f" stroke-width="5" stroke-dasharray="10 6"/><text x="115" y="70" text-anchor="middle" font-family="DejaVu Sans" font-size="24" font-weight="800" fill="#0b3d3e">MARCA DA</text><text x="115" y="104" text-anchor="middle" font-family="DejaVu Sans" font-size="30" font-weight="800" fill="#2a9d8f">BOLLO</text></g>'''
+EXTRA={'amber':('#3b1d0b','#6b2e0e','#c2571a','#ffd29a'),'violet':('#24104a','#3b1d7a','#6a3fd1','#d2c0ff'),'green':('#0b3d1f','#0f5a2d','#1f9a52','#b6f0c8'),'crimson':('#3d0b17','#6b1024','#c22a46','#ffc2cc')}
+LAYCSS={'A':'','B':'.brand{top:40px;font-size:64px}.sub{top:120px;font-size:30px}svg.scene{top:170px}.pill{top:790px}h1{top:858px;font-size:64px}',
+'C':'body{background:#f3f7fb;color:@A}.blob{display:none}.brand{color:@A}.sub{color:@C}.pill{background:@A;color:#fff}h1{color:@A}h1 span{color:@C}.cta{background:@A;color:#fff}.cta span{color:@ACC}.panel{position:absolute;left:40px;top:520px;width:1000px;height:640px;border-radius:48px;background:linear-gradient(160deg,@A,@C)}',
+'D':'.brand{left:0;right:0;text-align:center;font-size:96px}.sub{text-align:center}.pill{left:50%;transform:translateX(-50%);white-space:nowrap}h1{text-align:center;font-size:64px}'}
 THEMES={'op':('#0b2545','#13315c','#1d5b8f','#8ecae6'),'sw':('#0b3d3e','#0f5257','#1f8a8a','#9be3d3')}
-def build(name,theme,brand,sub,pill,head,scene,cta,url):
-    a,b,c,acc=THEMES[theme]
+def build(name,theme,brand,sub,pill,head,scene,cta,url,layout='A',pal=None):
+    a,b,c,acc=EXTRA.get(pal) or THEMES[theme]
     h=f'''<!doctype html><html><head><meta charset="utf-8"><style>*{{box-sizing:border-box;margin:0}}
 body{{width:1080px;height:1350px;font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif;background:linear-gradient(160deg,{a} 0%,{b} 55%,{c} 100%);color:#fff;position:relative;overflow:hidden}}
 .blob{{position:absolute;border-radius:50%}}
@@ -43,11 +47,11 @@ body{{width:1080px;height:1350px;font-family:"DejaVu Sans","Liberation Sans",Ari
 h1{{position:absolute;top:340px;left:70px;right:70px;font-size:58px;line-height:1.1;font-weight:800}}h1 span{{color:{acc}}}
 svg.scene{{position:absolute;top:510px;left:0}}
 .cta{{position:absolute;left:70px;right:70px;bottom:60px;height:120px;border-radius:30px;background:#fff;color:{a};display:flex;align-items:center;justify-content:space-between;padding:0 44px}}
-.cta b{{font-size:38px}}.cta span{{font-size:30px;color:{c};font-weight:700}}</style></head><body>
+.cta b{{font-size:38px}}.cta span{{font-size:30px;color:{c};font-weight:700}}{LAYCSS[layout].replace('@ACC',acc).replace('@A',a).replace('@C',c)}</style></head><body>
 <div class="blob" style="width:520px;height:520px;right:-160px;top:380px;background:rgba(255,255,255,.07)"></div>
 <div class="blob" style="width:360px;height:360px;left:-120px;top:900px;background:rgba(255,255,255,.06)"></div>
 <div class="brand">{brand}</div><div class="sub">{sub}</div><div class="pill">{pill}</div><h1>{head}</h1>
-<svg class="scene" width="1080" height="700" viewBox="0 0 1080 700"><defs><linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fc"/><stop offset="1" stop-color="#e3edf6"/></linearGradient>
+{"<div class=panel></div>" if layout=="C" else ""}<svg class="scene" width="1080" height="700" viewBox="0 0 1080 700"><defs><linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fc"/><stop offset="1" stop-color="#e3edf6"/></linearGradient>
 <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".35"/></filter></defs>{scene.replace('ACC',acc)}</svg>
 <div class="cta"><b>{cta}</b><span>{url}</span></div></body></html>'''
     open(name+'.html','w').write(h)
@@ -74,5 +78,5 @@ if __name__=='__main__':
         if sc=='laptop': scene=laptop([tuple(r) for r in sp['rows']])+ENV+CHECK+PRINTER+BARCODE
         else: scene={'register':REGISTER+RECEIPT+STAMP,'phone':PHONE,'cloud':laptop([tuple(r) for r in sp['rows']])+ENV+CLOUD}[sc]
     os.makedirs('tools/out',exist_ok=True)
-    os.chdir('tools/out');build(sp['name'],sp['theme'],sp['brand'],sp['sub'],sp['pill'],sp['head'],scene,sp['cta'],sp['url'])
+    os.chdir('tools/out');build(sp['name'],sp['theme'],sp['brand'],sp['sub'],sp['pill'],sp['head'],scene,sp['cta'],sp['url'],sp.get('layout','A'),sp.get('palette'))
     print('ok tools/out/'+sp['name']+'.html')
