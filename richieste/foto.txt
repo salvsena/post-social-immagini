@@ -8,3 +8,4 @@ s100.jpg https://www.senasistemi.it/shop/563-large_default/s100-tornello-profess
 agenti.jpg https://lnx.senasoft.it/assets/img/box/software-agenti-di-commercio.jpg
 sdk.jpg https://www.senasistemi.it/shop/115-large_default/sdk-e-sviluppo.jpg
 s6plus.jpg https://www.senasistemi.it/shop/461-large_default/s6-plus-controllo-accessi-professionale-da-esterno-card-rfid-ed-impronta-digitale-bluetooth-wifi-webserver.jpg
+abbigliamento-box.png https://lnx.senasoft.it/assets/img/box/software-abbigliamento-calzature.png
