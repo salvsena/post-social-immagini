@@ -9,3 +9,4 @@ agenti.jpg https://lnx.senasoft.it/assets/img/box/software-agenti-di-commercio.j
 sdk.jpg https://www.senasistemi.it/shop/115-large_default/sdk-e-sviluppo.jpg
 s6plus.jpg https://www.senasistemi.it/shop/461-large_default/s6-plus-controllo-accessi-professionale-da-esterno-card-rfid-ed-impronta-digitale-bluetooth-wifi-webserver.jpg
 abbigliamento-box.png https://lnx.senasoft.it/assets/img/box/software-abbigliamento-calzature.png
+sface.jpg https://www.senasistemi.it/shop/389-large_default/controllo-presenze-accessi-facciale-webserver-integrato-rilevamento-viso.jpg
