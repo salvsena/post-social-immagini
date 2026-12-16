@@ -11,3 +11,4 @@ s6plus.jpg https://www.senasistemi.it/shop/461-large_default/s6-plus-controllo-a
 abbigliamento-box.png https://lnx.senasoft.it/assets/img/box/software-abbigliamento-calzature.png
 sface.jpg https://www.senasistemi.it/shop/389-large_default/controllo-presenze-accessi-facciale-webserver-integrato-rilevamento-viso.jpg
 a02.jpg https://www.senasistemi.it/shop/478-large_default/a02-controllo-accessi-per-bb-agriturismi-ostelli-e-case-vacanze-in-cloud.jpg
+sm3.jpg https://www.senasistemi.it/shop/459-large_default/controllo-accessi-professionale-con-lettore-card-rfid-e-tastiera.jpg
