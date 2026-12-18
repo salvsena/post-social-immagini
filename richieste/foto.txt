@@ -13,3 +13,4 @@ sface.jpg https://www.senasistemi.it/shop/389-large_default/controllo-presenze-a
 a02.jpg https://www.senasistemi.it/shop/478-large_default/a02-controllo-accessi-per-bb-agriturismi-ostelli-e-case-vacanze-in-cloud.jpg
 sm3.jpg https://www.senasistemi.it/shop/459-large_default/controllo-accessi-professionale-con-lettore-card-rfid-e-tastiera.jpg
 s550.jpg https://www.senasistemi.it/shop/535-large_default/controllo-presenzeaccessi-tc550.jpg
+ts1000.jpg https://www.senasistemi.it/shop/562-large_default/s1000-tornello-professionale-a-tripode-semiautomatico.jpg
