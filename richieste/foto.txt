@@ -17,3 +17,4 @@ ts1000.jpg https://www.senasistemi.it/shop/562-large_default/s1000-tornello-prof
 sw12dual.jpg https://www.senasistemi.it/shop/576-large_default/controllo-accessi-con-webserver-rele-e-connettivita-wifi-http.jpg
 sw30.jpg https://www.senasistemi.it/shop/489-large_default/sw30-rilevatore-presenze-e-controllo-accessi-biometrico-e-rfid-display-a-colori-e-rele-apriporta.jpg
 sw1c.jpg https://www.senasistemi.it/shop/534-large_default/sw1c-rilevatore-presenzerfid-con-webserver-integrato.jpg
+s5pro.jpg https://www.senasistemi.it/shop/125-large_default/controllo-accessi-professionale-con-lettore-card-rfid-ed-impronta-digitale.jpg
