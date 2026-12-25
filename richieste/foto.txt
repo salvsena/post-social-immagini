@@ -19,3 +19,4 @@ sw30.jpg https://www.senasistemi.it/shop/489-large_default/sw30-rilevatore-prese
 sw1c.jpg https://www.senasistemi.it/shop/534-large_default/sw1c-rilevatore-presenzerfid-con-webserver-integrato.jpg
 s5pro.jpg https://www.senasistemi.it/shop/125-large_default/controllo-accessi-professionale-con-lettore-card-rfid-ed-impronta-digitale.jpg
 s1000.jpg https://www.senasistemi.it/shop/322-large_default/controllo-presenze-accessi-c5-webserver-integrato.jpg
+s380c.jpg https://www.senasistemi.it/shop/537-large_default/s380c-rilevatore-presenze-e-controllo-accessi-wifi-rfid-bluetooth-con-webserver-integrato.jpg
