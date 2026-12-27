@@ -199,6 +199,46 @@ OPFLUSSI='''<g filter="url(#sh)" font-family="DejaVu Sans">
 <rect x="72" y="396" width="896" height="62" rx="14" fill="#eef3f9"/><text x="92" y="435" font-size="22" fill="#1b2a41">Lotto creato: file Excel allegato</text><rect x="800" y="408" width="150" height="38" rx="19" fill="#8ecae6"/><text x="875" y="434" text-anchor="middle" font-size="20" font-weight="700" fill="#0b2545">Avviso</text>
 <rect x="72" y="470" width="896" height="62" rx="14" fill="#eef3f9"/><text x="92" y="509" font-size="22" fill="#1b2a41">Bozze di stampa caricate</text><rect x="800" y="482" width="150" height="38" rx="19" fill="#ffd166"/><text x="875" y="508" text-anchor="middle" font-size="20" font-weight="700" fill="#5a4300">In verifica</text>
 <rect x="72" y="544" width="896" height="62" rx="14" fill="#eef3f9"/><text x="92" y="583" font-size="22" fill="#1b2a41">Lotto associato alla distinta</text><rect x="800" y="556" width="150" height="38" rx="19" fill="#06d6a0"/><text x="875" y="582" text-anchor="middle" font-size="20" font-weight="700" fill="#053b2e">Completato</text></g>'''
+def _cartelle():
+    o='<g filter="url(#sh)"><rect x="130" y="30" width="500" height="560" rx="22" fill="#fff"/>'
+    import random
+    rnd=random.Random(7)
+    for r in range(3):
+        for c in range(2):
+            x=150+c*230;y=56+r*172
+            o+=f'<rect x="{x}" y="{y}" width="220" height="156" rx="10" fill="#fff" stroke="#a3262a" stroke-width="3"/><rect x="{x}" y="{y}" width="220" height="26" rx="10" fill="#a3262a"/><rect x="{x}" y="{y+14}" width="220" height="12" fill="#a3262a"/>'
+            for i in range(3):
+                pos=set(rnd.sample(range(9),5))
+                for j in range(9):
+                    cx=x+9+j*22;cy=y+34+i*40
+                    if j in pos:
+                        o+=f'<rect x="{cx}" y="{cy}" width="20" height="34" rx="4" fill="#fde2e0"/><text x="{cx+10}" y="{cy+24}" text-anchor="middle" font-family="DejaVu Sans" font-size="16" font-weight="700" fill="#7a1a1d">{rnd.randint(1,90)}</text>'
+                    else:
+                        o+=f'<rect x="{cx}" y="{cy}" width="20" height="34" rx="4" fill="#f1f4fa"/>'
+    o+='</g>'
+    o+='<g filter="url(#sh)" font-family="DejaVu Sans"><rect x="700" y="60" width="290" height="130" rx="26" fill="#fff"/><text x="845" y="148" text-anchor="middle" font-size="64" font-weight="800" fill="#a3262a">PDF</text>'
+    o+='<rect x="700" y="230" width="290" height="140" rx="26" fill="#fff"/><text x="845" y="302" text-anchor="middle" font-size="62" font-weight="800" fill="#1b2a41">A4</text><text x="845" y="342" text-anchor="middle" font-size="22" font-weight="700" fill="#5b6b82">1-6 cartelle per foglio</text>'
+    o+='<rect x="700" y="410" width="290" height="130" rx="26" fill="#fff"/><circle cx="775" cy="475" r="32" fill="#a3262a"/><circle cx="845" cy="475" r="32" fill="#f4b942"/><circle cx="915" cy="475" r="32" fill="#2a9d8f"/></g>'
+    return o
+CARTELLE=_cartelle()
+def _atti():
+    o='<g filter="url(#sh)" font-family="DejaVu Sans"><rect x="60" y="40" width="430" height="540" rx="26" fill="#fff"/><rect x="60" y="40" width="430" height="74" rx="26" fill="#13315c"/><rect x="60" y="88" width="430" height="26" fill="#13315c"/><text x="275" y="90" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">ATTO GIUDIZIARIO</text>'
+    o+='<rect x="100" y="146" width="250" height="14" rx="7" fill="#c3d3e6"/><rect x="100" y="176" width="340" height="12" rx="6" fill="#dde7f2"/><rect x="100" y="200" width="300" height="12" rx="6" fill="#dde7f2"/>'
+    import random
+    rnd=random.Random(3);x=100
+    o+='<g fill="#0b2545">'
+    while x<430:
+        w=rnd.choice([4,6,9]);o+=f'<rect x="{x}" y="250" width="{w}" height="110"/>';x+=w+rnd.choice([5,7,10])
+    o+='</g><text x="275" y="392" text-anchor="middle" font-size="20" fill="#5b6b82">un codice a barre per ogni atto</text>'
+    for i,t in enumerate(['ARG','CAD','CAN']):
+        o+=f'<rect x="{100+i*114}" y="440" width="100" height="64" rx="14" fill="#e8f1fa" stroke="#1e6091" stroke-width="3"/><text x="{150+i*114}" y="483" text-anchor="middle" font-size="30" font-weight="800" fill="#13315c">{t}</text>'
+    o+='<rect x="530" y="90" width="460" height="440" rx="26" fill="#fff"/><text x="570" y="150" font-size="28" font-weight="800" fill="#13315c">Tracciamento atto</text><path d="M598 220 V440" stroke="#c3d3e6" stroke-width="8" stroke-linecap="round"/>'
+    for i,(t,col) in enumerate([('Atto inserito','#06d6a0'),('In borsa al postino','#06d6a0'),('Notificato','#06d6a0')]):
+        y=220+i*110
+        o+=f'<circle cx="598" cy="{y}" r="26" fill="{col}"/><path d="M586 {y} l8 9 l16 -18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="646" y="{y+8}" font-size="24" font-weight="700" fill="#1b2a41">{t}</text>'
+    o+='</g>'
+    return o
+ATTITRACK=_atti()
 def build(name,theme,brand,sub,pill,head,scene,cta,url,layout='A',pal=None):
     a,b,c,acc=EXTRA.get(pal) or THEMES[theme]
     h=f'''<!doctype html><html><head><meta charset="utf-8"><style>*{{box-sizing:border-box;margin:0}}
@@ -239,7 +279,7 @@ if __name__=='__main__':
     else:
         sc=sp.get('scene','laptop')
         if sc=='laptop': scene=laptop([tuple(r) for r in sp['rows']])+ENV+CHECK+PRINTER+BARCODE
-        else: scene={'register':REGISTER+RECEIPT+STAMP,'phone':PHONE,'cloud':laptop([tuple(r) for r in sp.get('rows',[])])+ENV+CLOUD,'quiz':QUIZ,'map':MAP,'chart':CHART,'qr':QR,'cloudnet':CLOUDNET,'taglie':TAGLIE,'tombola':TOMBOLA,'galleria':GALLERIA,'appalti':APPALTI,'flussi':FLUSSI,'erbo':ERBO,'atti':ATTI,'planning':PLANNING,'speed':SPEED,'acqua':ACQUA,'carat':CARAT,'games':GAMES,'ocloud':OCLOUD,'interv':INTERV,'park':PARK,'sport':SPORT,'sart':SART,'web':WEB,'soft':SOFT,'arg':ARG,'pres':PRES,'profum':PROFUM,'opfatt':OPFATT,'opcrus':OPCRUS,'webapp':WEBAPP,'opgal':OPGAL,'fidel':FIDEL,'opflussi':OPFLUSSI}[sc]
+        else: scene={'register':REGISTER+RECEIPT+STAMP,'phone':PHONE,'cloud':laptop([tuple(r) for r in sp.get('rows',[])])+ENV+CLOUD,'quiz':QUIZ,'map':MAP,'chart':CHART,'qr':QR,'cloudnet':CLOUDNET,'taglie':TAGLIE,'tombola':TOMBOLA,'galleria':GALLERIA,'appalti':APPALTI,'flussi':FLUSSI,'erbo':ERBO,'atti':ATTI,'planning':PLANNING,'speed':SPEED,'acqua':ACQUA,'carat':CARAT,'games':GAMES,'ocloud':OCLOUD,'interv':INTERV,'park':PARK,'sport':SPORT,'sart':SART,'web':WEB,'soft':SOFT,'arg':ARG,'pres':PRES,'profum':PROFUM,'opfatt':OPFATT,'opcrus':OPCRUS,'webapp':WEBAPP,'opgal':OPGAL,'fidel':FIDEL,'opflussi':OPFLUSSI,'cartelle':CARTELLE,'attitrack':ATTITRACK}[sc]
     os.makedirs('tools/out',exist_ok=True)
     os.chdir('tools/out');build(sp['name'],sp['theme'],sp['brand'],sp['sub'],sp['pill'],sp['head'],scene,sp['cta'],sp['url'],sp.get('layout','A'),sp.get('palette'))
     print('ok tools/out/'+sp['name']+'.html')
