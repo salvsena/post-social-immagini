@@ -22,3 +22,4 @@ s1000.jpg https://www.senasistemi.it/shop/322-large_default/controllo-presenze-a
 s380c.jpg https://www.senasistemi.it/shop/537-large_default/s380c-rilevatore-presenze-e-controllo-accessi-wifi-rfid-bluetooth-con-webserver-integrato.jpg
 s10.jpg https://www.senasistemi.it/shop/565-large_default/s10-tornello-professionale-a-tripode-semiautomatico.jpg
 s500.jpg https://www.senasistemi.it/shop/124-large_default/rilevatore-presenze-e-controllo-accessi-con-lettore-tessere-rfid-ed-apriporta.jpg
+sw12tcp.jpg https://www.senasistemi.it/shop/575-large_default/sw12tcpcontrollo-accessi-con-webserver-rele-e-connettivita-wifi-palestre-tornello-tcp-ip-sdk.jpg
