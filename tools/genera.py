@@ -239,6 +239,37 @@ def _atti():
     o+='</g>'
     return o
 ATTITRACK=_atti()
+
+def _acquagest():
+    o='<g filter="url(#sh)" font-family="DejaVu Sans"><rect x="70" y="20" width="330" height="560" rx="46" fill="#10242e"/><rect x="82" y="34" width="306" height="532" rx="36" fill="#f4f8fc"/><rect x="82" y="34" width="306" height="62" rx="36" fill="#0f5a6e"/><rect x="82" y="66" width="306" height="30" fill="#0f5a6e"/><text x="235" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">Lettura contatore</text>'
+    o+='<text x="108" y="132" font-size="16" fill="#5b6b82">Cliente</text><rect x="108" y="142" width="254" height="40" rx="10" fill="#e6eef6"/><text x="120" y="169" font-size="18" font-weight="700" fill="#13315c">Rossi Mario</text>'
+    o+='<text x="108" y="212" font-size="16" fill="#5b6b82">Utenza</text><rect x="108" y="222" width="254" height="40" rx="10" fill="#e6eef6"/><text x="120" y="249" font-size="18" font-weight="700" fill="#13315c">Via Roma 12</text>'
+    o+='<rect x="108" y="290" width="254" height="96" rx="14" fill="#10242e"/><text x="235" y="346" text-anchor="middle" font-size="44" font-weight="800" fill="#7ee0f0" letter-spacing="4">012874</text><text x="235" y="372" text-anchor="middle" font-size="14" fill="#9fb8c4">m3 - lettura attuale</text>'
+    o+='<rect x="108" y="418" width="254" height="58" rx="16" fill="#1f9a8a"/><text x="235" y="456" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">Salva e stampa</text><rect x="150" y="510" width="170" height="10" rx="5" fill="#c3d3e6"/></g>'
+    o+='<g filter="url(#sh)" font-family="DejaVu Sans"><path d="M470 150 h190 v300 l-14 -12 l-16 12 l-16 -12 l-16 12 l-16 -12 l-16 12 l-16 -12 l-16 12 l-16 -12 l-14 12 z" fill="#fff"/><text x="565" y="196" text-anchor="middle" font-size="22" font-weight="800" fill="#0f5a6e">RICEVUTA</text>'
+    for i in range(4): o+=f'<rect x="494" y="{222+i*34}" width="{[140,110,128,90][i]}" height="12" rx="6" fill="#c3d3e6"/>'
+    o+='<rect x="494" y="372" width="142" height="40" rx="8" fill="#e6f6f3"/><text x="565" y="399" text-anchor="middle" font-size="20" font-weight="800" fill="#1f9a8a">consumo</text></g>'
+    o+='<g filter="url(#sh)" font-family="DejaVu Sans"><rect x="720" y="60" width="300" height="250" rx="22" fill="#fff"/><rect x="720" y="60" width="300" height="52" rx="22" fill="#0f5a6e"/><rect x="720" y="92" width="300" height="20" fill="#0f5a6e"/><text x="740" y="94" font-size="20" font-weight="800" fill="#fff">Portale clienti</text>'
+    o+='<g fill="#7ec8d8">'
+    for i,h in enumerate([50,80,64,110,90]): o+=f'<rect x="{746+i*48}" y="{280-h}" width="30" height="{h}" rx="6"/>'
+    o+='</g><text x="740" y="146" font-size="16" fill="#5b6b82">storico letture</text></g>'
+    o+='<g filter="url(#sh)"><path d="M770 440 a42 42 0 0 1 12 -82 a56 56 0 0 1 106 -14 a46 46 0 0 1 20 96 z" fill="#fff"/><path d="M806 408 l22 22 l40 -46" fill="none" stroke="#1f9a8a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M400 300 C430 300 440 300 466 300" stroke="#7ee0f0" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/><path d="M660 330 C700 360 720 380 750 392" stroke="#7ee0f0" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>'
+    return o
+ACQUAGEST=_acquagest()
+def _opborsa():
+    o='<g filter="url(#sh)" font-family="DejaVu Sans"><rect x="50" y="30" width="620" height="520" rx="26" fill="#fff"/><rect x="50" y="30" width="620" height="64" rx="26" fill="#13315c"/><rect x="50" y="70" width="620" height="24" fill="#13315c"/><text x="82" y="72" font-size="26" font-weight="800" fill="#fff">Borsa dei postini</text>'
+    rows=[('Borsa 01 - posta','24 invii','#06d6a0'),('Borsa 02 - atti','11 atti','#ffb703'),('Borsa 03 - posta','31 invii','#06d6a0'),('Borsa 04 - atti','7 atti','#4cc9f0')]
+    for i,(t,n,c) in enumerate(rows):
+        y=124+i*102
+        o+=f'<rect x="80" y="{y}" width="560" height="84" rx="18" fill="#eef4fa"/><rect x="100" y="{y+18}" width="48" height="48" rx="12" fill="{c}"/><rect x="112" y="{y+30}" width="24" height="22" rx="4" fill="#fff"/><text x="168" y="{y+38}" font-size="22" font-weight="800" fill="#13315c">{t}</text><text x="168" y="{y+64}" font-size="17" fill="#5b6b82">{n}  -  assegnata</text><rect x="500" y="{y+26}" width="116" height="32" rx="16" fill="{c}" opacity=".85"/>'
+    o+='</g>'
+    o+='<g filter="url(#sh)" font-family="DejaVu Sans"><rect x="720" y="70" width="300" height="470" rx="40" fill="#0a1d38"/><rect x="732" y="84" width="276" height="442" rx="30" fill="#f4f8fc"/><rect x="732" y="84" width="276" height="56" rx="30" fill="#1d5b8f"/><rect x="732" y="112" width="276" height="28" fill="#1d5b8f"/><text x="870" y="122" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">SpeedReader Pro</text>'
+    o+='<rect x="754" y="164" width="232" height="70" rx="14" fill="#e6eef6"/><text x="770" y="192" font-size="16" font-weight="700" fill="#13315c">Consegna in corso</text><text x="770" y="218" font-size="14" fill="#5b6b82">Firma del destinatario</text>'
+    o+='<rect x="754" y="256" width="232" height="120" rx="14" fill="#fff" stroke="#9db4cf" stroke-width="3" stroke-dasharray="8 6"/><path d="M780 340 C800 290 820 360 840 316 S880 300 900 336 S944 300 962 322" fill="none" stroke="#13315c" stroke-width="5" stroke-linecap="round"/>'
+    o+='<rect x="754" y="404" width="232" height="52" rx="14" fill="#06d6a0"/><text x="870" y="438" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">Conferma</text><rect x="816" y="490" width="108" height="8" rx="4" fill="#c3d3e6"/></g>'
+    o+='<path d="M672 300 C690 300 700 300 718 300" stroke="#8ecae6" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>'
+    return o
+OPBORSA=_opborsa()
 def build(name,theme,brand,sub,pill,head,scene,cta,url,layout='A',pal=None):
     a,b,c,acc=EXTRA.get(pal) or THEMES[theme]
     h=f'''<!doctype html><html><head><meta charset="utf-8"><style>*{{box-sizing:border-box;margin:0}}
@@ -279,7 +310,7 @@ if __name__=='__main__':
     else:
         sc=sp.get('scene','laptop')
         if sc=='laptop': scene=laptop([tuple(r) for r in sp['rows']])+ENV+CHECK+PRINTER+BARCODE
-        else: scene={'register':REGISTER+RECEIPT+STAMP,'phone':PHONE,'cloud':laptop([tuple(r) for r in sp.get('rows',[])])+ENV+CLOUD,'quiz':QUIZ,'map':MAP,'chart':CHART,'qr':QR,'cloudnet':CLOUDNET,'taglie':TAGLIE,'tombola':TOMBOLA,'galleria':GALLERIA,'appalti':APPALTI,'flussi':FLUSSI,'erbo':ERBO,'atti':ATTI,'planning':PLANNING,'speed':SPEED,'acqua':ACQUA,'carat':CARAT,'games':GAMES,'ocloud':OCLOUD,'interv':INTERV,'park':PARK,'sport':SPORT,'sart':SART,'web':WEB,'soft':SOFT,'arg':ARG,'pres':PRES,'profum':PROFUM,'opfatt':OPFATT,'opcrus':OPCRUS,'webapp':WEBAPP,'opgal':OPGAL,'fidel':FIDEL,'opflussi':OPFLUSSI,'cartelle':CARTELLE,'attitrack':ATTITRACK}[sc]
+        else: scene={'register':REGISTER+RECEIPT+STAMP,'phone':PHONE,'cloud':laptop([tuple(r) for r in sp.get('rows',[])])+ENV+CLOUD,'quiz':QUIZ,'map':MAP,'chart':CHART,'qr':QR,'cloudnet':CLOUDNET,'taglie':TAGLIE,'tombola':TOMBOLA,'galleria':GALLERIA,'appalti':APPALTI,'flussi':FLUSSI,'erbo':ERBO,'atti':ATTI,'planning':PLANNING,'speed':SPEED,'acqua':ACQUA,'carat':CARAT,'games':GAMES,'ocloud':OCLOUD,'interv':INTERV,'park':PARK,'sport':SPORT,'sart':SART,'web':WEB,'soft':SOFT,'arg':ARG,'pres':PRES,'profum':PROFUM,'opfatt':OPFATT,'opcrus':OPCRUS,'webapp':WEBAPP,'opgal':OPGAL,'fidel':FIDEL,'opflussi':OPFLUSSI,'cartelle':CARTELLE,'attitrack':ATTITRACK,'acquagest':ACQUAGEST,'opborsa':OPBORSA}[sc]
     os.makedirs('tools/out',exist_ok=True)
     os.chdir('tools/out');build(sp['name'],sp['theme'],sp['brand'],sp['sub'],sp['pill'],sp['head'],scene,sp['cta'],sp['url'],sp.get('layout','A'),sp.get('palette'))
     print('ok tools/out/'+sp['name']+'.html')
