@@ -24,3 +24,4 @@ s10.jpg https://www.senasistemi.it/shop/565-large_default/s10-tornello-professio
 s500.jpg https://www.senasistemi.it/shop/124-large_default/rilevatore-presenze-e-controllo-accessi-con-lettore-tessere-rfid-ed-apriporta.jpg
 sw12tcp.jpg https://www.senasistemi.it/shop/575-large_default/sw12tcpcontrollo-accessi-con-webserver-rele-e-connettivita-wifi-palestre-tornello-tcp-ip-sdk.jpg
 sw2.jpg https://www.senasistemi.it/shop/338-large_default/sw2-webserver-integrato-rilevazione-presenze-rfid-biometrico-controlloaccessi.jpg
+sw1pro.jpg https://www.senasistemi.it/shop/334-large_default/sw1-webserver-integrato-rilevazione-presenze-rfid-biometrico.jpg
