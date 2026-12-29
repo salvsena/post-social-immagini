@@ -270,6 +270,24 @@ def _opborsa():
     o+='<path d="M672 300 C690 300 700 300 718 300" stroke="#8ecae6" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>'
     return o
 OPBORSA=_opborsa()
+def _accetta():
+    o='<g filter="url(#sh)" font-family="DejaVu Sans"><rect x="50" y="40" width="640" height="500" rx="26" fill="#fff"/><rect x="50" y="40" width="640" height="64" rx="26" fill="#3b1d7a"/><rect x="50" y="80" width="640" height="24" fill="#3b1d7a"/><text x="82" y="82" font-size="24" font-weight="800" fill="#fff">Accettazione spedizione</text>'
+    tipi=[('Raccomandata','#6a3fd1',1),('Pacco','#e8eef6',0),('Postacelere','#e8eef6',0),('Atto giudiziario','#e8eef6',0)]
+    for i,(t,c,sel) in enumerate(tipi):
+        x=80+(i%2)*300;y=130+(i//2)*70
+        o+=f'<rect x="{x}" y="{y}" width="280" height="56" rx="14" fill="{c}"/><text x="{x+140}" y="{y+35}" text-anchor="middle" font-size="21" font-weight="800" fill="{"#fff" if sel else "#3b4a63"}">{t}</text>'
+    o+='<text x="80" y="298" font-size="16" fill="#5b6b82">Destinatario</text><rect x="80" y="308" width="580" height="44" rx="10" fill="#eef2f8"/><text x="96" y="338" font-size="19" font-weight="700" fill="#13315c">Bianchi Anna - Via Verdi 8</text>'
+    o+='<text x="80" y="386" font-size="16" fill="#5b6b82">Importazione da Excel</text><rect x="80" y="396" width="360" height="12" rx="6" fill="#d2c0ff"/><rect x="80" y="396" width="250" height="12" rx="6" fill="#6a3fd1"/>'
+    o+='<rect x="80" y="450" width="260" height="62" rx="16" fill="#1f9a52"/><text x="210" y="490" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">Stampa etichetta</text></g>'
+    o+='<g filter="url(#sh)" font-family="DejaVu Sans" transform="translate(740 90) rotate(4)"><rect x="0" y="0" width="280" height="330" rx="16" fill="#fff"/><rect x="20" y="22" width="120" height="14" rx="7" fill="#c3d3e6"/><rect x="20" y="46" width="200" height="12" rx="6" fill="#dde6f0"/><g fill="#0b2545">'
+    import random
+    random.seed(5);x=24
+    while x<250:
+        w=random.choice([4,6,9]);o+=f'<rect x="{x}" y="86" width="{w}" height="120"/>';x+=w+random.choice([4,6])
+    o+='</g><text x="140" y="236" text-anchor="middle" font-size="18" font-weight="700" fill="#0b2545">RR 0048 1127 7IT</text><rect x="20" y="262" width="110" height="40" rx="8" fill="#ede5ff"/><text x="75" y="289" text-anchor="middle" font-size="17" font-weight="800" fill="#3b1d7a">ARG</text><rect x="146" y="262" width="110" height="40" rx="8" fill="#d6f7ec"/><text x="201" y="289" text-anchor="middle" font-size="17" font-weight="800" fill="#0f5a2d">Tracking</text></g>'
+    o+='<g filter="url(#sh)"><circle cx="880" cy="490" r="64" fill="#1f9a52"/><path d="M850 490 L874 514 L914 466" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>'
+    return o
+ACCETTA=_accetta()
 def build(name,theme,brand,sub,pill,head,scene,cta,url,layout='A',pal=None):
     a,b,c,acc=EXTRA.get(pal) or THEMES[theme]
     h=f'''<!doctype html><html><head><meta charset="utf-8"><style>*{{box-sizing:border-box;margin:0}}
@@ -310,7 +328,7 @@ if __name__=='__main__':
     else:
         sc=sp.get('scene','laptop')
         if sc=='laptop': scene=laptop([tuple(r) for r in sp['rows']])+ENV+CHECK+PRINTER+BARCODE
-        else: scene={'register':REGISTER+RECEIPT+STAMP,'phone':PHONE,'cloud':laptop([tuple(r) for r in sp.get('rows',[])])+ENV+CLOUD,'quiz':QUIZ,'map':MAP,'chart':CHART,'qr':QR,'cloudnet':CLOUDNET,'taglie':TAGLIE,'tombola':TOMBOLA,'galleria':GALLERIA,'appalti':APPALTI,'flussi':FLUSSI,'erbo':ERBO,'atti':ATTI,'planning':PLANNING,'speed':SPEED,'acqua':ACQUA,'carat':CARAT,'games':GAMES,'ocloud':OCLOUD,'interv':INTERV,'park':PARK,'sport':SPORT,'sart':SART,'web':WEB,'soft':SOFT,'arg':ARG,'pres':PRES,'profum':PROFUM,'opfatt':OPFATT,'opcrus':OPCRUS,'webapp':WEBAPP,'opgal':OPGAL,'fidel':FIDEL,'opflussi':OPFLUSSI,'cartelle':CARTELLE,'attitrack':ATTITRACK,'acquagest':ACQUAGEST,'opborsa':OPBORSA}[sc]
+        else: scene={'register':REGISTER+RECEIPT+STAMP,'phone':PHONE,'cloud':laptop([tuple(r) for r in sp.get('rows',[])])+ENV+CLOUD,'quiz':QUIZ,'map':MAP,'chart':CHART,'qr':QR,'cloudnet':CLOUDNET,'taglie':TAGLIE,'tombola':TOMBOLA,'accetta':ACCETTA,'galleria':GALLERIA,'appalti':APPALTI,'flussi':FLUSSI,'erbo':ERBO,'atti':ATTI,'planning':PLANNING,'speed':SPEED,'acqua':ACQUA,'carat':CARAT,'games':GAMES,'ocloud':OCLOUD,'interv':INTERV,'park':PARK,'sport':SPORT,'sart':SART,'web':WEB,'soft':SOFT,'arg':ARG,'pres':PRES,'profum':PROFUM,'opfatt':OPFATT,'opcrus':OPCRUS,'webapp':WEBAPP,'opgal':OPGAL,'fidel':FIDEL,'opflussi':OPFLUSSI,'cartelle':CARTELLE,'attitrack':ATTITRACK,'acquagest':ACQUAGEST,'opborsa':OPBORSA}[sc]
     os.makedirs('tools/out',exist_ok=True)
     os.chdir('tools/out');build(sp['name'],sp['theme'],sp['brand'],sp['sub'],sp['pill'],sp['head'],scene,sp['cta'],sp['url'],sp.get('layout','A'),sp.get('palette'))
     print('ok tools/out/'+sp['name']+'.html')
