@@ -25,3 +25,4 @@ s500.jpg https://www.senasistemi.it/shop/124-large_default/rilevatore-presenze-e
 sw12tcp.jpg https://www.senasistemi.it/shop/575-large_default/sw12tcpcontrollo-accessi-con-webserver-rele-e-connettivita-wifi-palestre-tornello-tcp-ip-sdk.jpg
 sw2.jpg https://www.senasistemi.it/shop/338-large_default/sw2-webserver-integrato-rilevazione-presenze-rfid-biometrico-controlloaccessi.jpg
 sw1pro.jpg https://www.senasistemi.it/shop/334-large_default/sw1-webserver-integrato-rilevazione-presenze-rfid-biometrico.jpg
+sw12http.jpg https://www.senasistemi.it/shop/574-large_default/controllo-accessi-con-webserver-rele-e-connettivita-wifi-http-https.jpg
